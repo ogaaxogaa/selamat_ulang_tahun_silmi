@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dear Istriku</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: radial-gradient(circle at top, #111 0%, #000 100%);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      max-width: 800px;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .show { opacity: 1; }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3em;
+      color: #f5d67b;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.3em;
+      line-height: 1.8em;
+      color: #ddd;
+    }
+
+    .heart-btn {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.5em;
+      color: #f5d67b;
+      cursor: pointer;
+      transition: transform 0.2s ease, color 0.3s ease;
+      animation: pulse 2s infinite ease-in-out;
+      user-select: none;
+    }
+
+    .heart-btn:hover {
+      transform: translateX(-50%) scale(1.2);
+      color: #ffd700;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .stars span {
+      position: absolute;
+      display: block;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      opacity: 0.5;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.8em;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="container show" id="text-box">
+    <h1>Dear Istriku,</h1>
+  </div>
+
+  <div class="heart-btn" id="heart">❤️</div>
+
+  <footer></footer>
+
+  <!-- 🎵 Pemutar Musik (file lokal song.mp3 di folder yang sama) -->
+  <audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const texts = [
+      "Klik Icon Hati",
+      "Ohh iyaa !",
+      "Udah Nyuci Belum ?",
+      "Kalo Udah",
+      "Okee Boleh Lanjut Klik Lagi !",
+      "Ga boleh Curang",
+      "Inget Udah Masak Nasi Belum ?",
+      "Ohh Udah, Yakinn ?",
+      "Okee.. Deh Kalo Udah :)",
+      "Istriku Silmi Nur Azizah",
+      "Selamat Bertambah Umurr...",
+      "Inget Jangan Kaya Bocil Aja",
+      "Ke Kamar Mandi Harus Dianter Terus !!!",
+      "Ke Dapur Harus Di Temenin Juga !",
+      "Inget Udah Umur 29 Tahun Kamu Sekarang Teh..",
+      "Okee Lanjutttt ?",
+      "Yakin Lanjut ?",
+      "Okee Siap ?",
+      "Readyyyy",
+      "Set..",
+      "GOOOOOOO !!!!",
+      "Selamat Ulang Tahun Istriku",
+      "Semoga Diumur Kamu Yang Sekarang Ini",
+      "Kita Diberikan Anugerah Anak Yang Dapat Kita Banggakan Kelak",
+      "Maaf Sudah Aku Bawa Hidup Susah Seperti Sekarang",
+      "Mungkin Kamu Kaget Dengan Yang Kita Alami Sekarang",
+      "Mungkin Juga Ini",
+      "Cara Tuhan Menguatkan Kita",
+      "Dan Mungkin Seperti Ini",
+      "Ungkapan Rasa Sayang Tuhan Kepada Kita",
+      "Sehat Selalu Istriku",
+      "Selamat Ulang Tahun Yaa !!",
+      "Maaf Hanya Ini Yang Bisa Aku Buatkan Untukmu",
+      "Terimakasih Juga Selalu Ada",
+      "Disetiap Hal Sulit Yang Aku Alami Ini",
+      "Sehat Selalu Istrikuu",
+      "SEHAT SEHAT SEHAT WKWK",
+      "Sekali Lagi Sehat Selalu",
+      "Dan Doakan Selalu",
+      "Suamimu Ini",
+      "Rezekinya Mantap",
+      "Beunghar",
+      "Gaduh Mobil Tilu",
+      "Motor Weh Opat Wkwk",
+      "Oh Satu Lagi Istriku",
+      "Diet Istriku",
+      "Biar Bisa Balap Lumpat",
+      "Hahahahaha",
+      "Tong Ngambek Kalem",
+      "WKWKWKWKWK",
+      "Sekian Ucapan Dari Suamimu Ini",
+      "Peluk Cium Dari Suamimu",
+      "( Bramasta Prayoga ) ❤️"
+    ];
+
+    let index = 0;
+    const box = document.getElementById('text-box');
+    const heart = document.getElementById('heart');
+    const music = document.getElementById('bg-music');
+
+    heart.addEventListener('click', () => {
+      // Play musik ketika pertama kali klik
+      if (music.paused) {
+        music.play().catch(e => console.log("Autoplay diblokir browser:", e));
+      }
+
+      heart.style.transform = "translateX(-50%) scale(1.4)";
+      setTimeout(() => {
+        heart.style.transform = "translateX(-50%) scale(1)";
+      }, 200);
+
+      if (index < texts.length) {
+        box.classList.remove('show');
+        setTimeout(() => {
+          box.innerHTML = `<p class="show">${texts[index]}</p>`;
+          box.classList.add('show');
+        }, 400);
+        index++;
+      } else {
+        heart.style.display = 'none';
+        box.innerHTML += `<p class="show"><br>💖 Tamat 💖</p>`;
+      }
+    });
+
+    // efek bintang
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 60; i++) {
+      const star = document.createElement('span');
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      stars.appendChild(star);
+    }
+  </script>
+</body>
+</html>
